@@ -1,4 +1,3 @@
-ADMIN_ID = 6771695421
 import asyncio
 import os
 
@@ -10,6 +9,7 @@ from dotenv import load_dotenv
 load_dotenv()
 
 TOKEN = os.getenv("BOT_TOKEN")
+ADMIN_ID = 6771695421
 
 bot = Bot(token=TOKEN)
 dp = Dispatcher()
@@ -20,8 +20,26 @@ async def start(message: Message):
     await message.answer(
         "👋 سلام!\n\n"
         "به ربات چت ناشناس خوش اومدی.\n"
-        "هر پیامی ارسال کنی، برای عسل فرستاده می‌شود."
+        "هر پیامی ارسال کنی، برای ادمین ارسال می‌شود."
     )
+
+
+@dp.message()
+async def forward_to_admin(message: Message):
+    # اگر خود ادمین پیام داد، چیزی ارسال نکن
+    if message.from_user.id == ADMIN_ID:
+        return
+
+    if message.text:
+        text = (
+            f"📨 پیام جدید\n\n"
+            f"👤 نام: {message.from_user.full_name}\n"
+            f"🆔 {message.from_user.id}\n\n"
+            f"💬 {message.text}"
+        )
+
+        await bot.send_message(ADMIN_ID, text)
+        await message.answer("✅ پیام شما با موفقیت ارسال شد.")
 
 
 async def main():
