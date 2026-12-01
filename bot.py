@@ -1,3 +1,4 @@
+ADMIN_ID = 6771695421
 import asyncio
 import os
 
